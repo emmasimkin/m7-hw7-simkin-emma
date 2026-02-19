@@ -35,20 +35,33 @@ header {
   border-bottom: var(--secondary-color) 6px solid;
 }
 
-/* header link animations! */
+/* header link animations with hover transition */
 header a {
   font-size: 1.5rem;
   color: var(--off-white);
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
-/* end header link animations */
 
-/* article link transitions */
+header a:hover {
+  color: var(--secondary-color);
+  transform: scale(1.1);
+}
+
+/* article link hover transitions */
 main a {
   color: var(--danger-color);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-bottom 0.3s ease, color 0.3s ease;
 }
-/* end article link transitions */
 
-main > article, nav{
+main a:hover {
+  color: var(--secondary-color);
+  border-bottom: 2px solid var(--secondary-color);
+}
+
+main > article, nav {
   max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
@@ -58,7 +71,7 @@ nav {
   display: flex;
 }
 
-nav > a:not(:first-of-type){
+nav > a:not(:first-of-type) {
   margin-left: 24px;
 }
 
@@ -93,6 +106,7 @@ section.hero > .call-to-action {
   margin: 0;
 }
 
+/* hero button with animation on hover */
 section.hero > button {
   background-color: var(--secondary-color);
   border: none;
@@ -100,6 +114,20 @@ section.hero > button {
   border-radius: 12px;
   text-transform: uppercase;
   cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+section.hero > button:hover {
+  background-color: var(--primary-color);
+  transform: scale(1.1);
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* Keyframes for hero button animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }
 
 main article {
@@ -108,7 +136,7 @@ main article {
 
 main p {
   line-height: 1.75;
-  margin-bottom: 48px;;
+  margin-bottom: 48px;
 }
 
 main > article img {
@@ -126,4 +154,4 @@ footer {
   text-transform: uppercase;
   padding: 24px 0;
   color: var(--off-white);
-}
+} 
